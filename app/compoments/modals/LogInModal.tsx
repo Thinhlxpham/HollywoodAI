@@ -31,25 +31,23 @@ export default function LogInModal({ redirectTo = "/dashboard" }: LogInModalProp
   const [error, setError] = useState("");
 
   async function logInByGoogle() {
+    if (loading) return;
+
     setLoading(true);
+
     try {
-      const results = await signInWithPopup(auth, provider);
-      const user = results.user;
+      const result = await signInWithPopup(auth, provider);
 
-      if (user) {
-        router.push(redirectTo);
-        return;
-
-
-      } else {
-        throw new Error("Firebase: Error(auth/user-not-found)");
-      }
-    } catch (error) {
-      console.error("Google login error:", error);
-      setLoading(false);
-    } finally {
+      console.log(result.user);
 
       dispatch(closeLoginModal());
+      router.push(redirectTo);
+
+    } catch (error: any) {
+      console.error(error.code);
+      console.error(error.message);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -140,6 +138,7 @@ export default function LogInModal({ redirectTo = "/dashboard" }: LogInModalProp
           font-normal py-[12px] px-[20px] text-[#404654] border-[3px] border-solid border-[#ebebeb]
           bg-white duration-300 rounded-[12px]
           "
+              disabled={loading}
               onClick={() => logInByGoogle()}
             >
               <GoogleIcon className="w-[1em] h-[1em]" />
@@ -152,6 +151,7 @@ export default function LogInModal({ redirectTo = "/dashboard" }: LogInModalProp
           font-normal py-[12px] px-[20px] text-[#404654] border-[3px] border-solid border-[#ebebeb]
           bg-white duration-300 rounded-[12px]
           "
+
               onClick={() => logInAsGuest()}
             >
               <PersonIcon className="w-[1em] h-[1em]" />

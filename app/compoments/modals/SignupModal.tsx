@@ -37,24 +37,23 @@ export default function SignupModal({ redirectTo = "/dashboard" }: LogInModalPro
 
   const [error, setError] = useState("");
   async function logInByGoogle() {
+    if (loading) return;
+
     setLoading(true);
+
     try {
-      const results = await signInWithPopup(auth, provider);
-      const user = results.user;
+      const result = await signInWithPopup(auth, provider);
 
-      if (user) {
-        router.push(redirectTo);
-        return;
+      console.log(result.user);
 
-
-      } else {
-        throw new Error("Firebase: Error(auth/user-not-found)");
-      }
-    } catch (error) {
-      console.error("Google login error:", error);
-      setLoading(false);
-    } finally {
       dispatch(closeSignupModal());
+      router.push(redirectTo);
+
+    } catch (error: any) {
+      console.error(error.code);
+      console.error(error.message);
+    } finally {
+      setLoading(false);
     }
   }
 

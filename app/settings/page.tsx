@@ -17,6 +17,7 @@ import { openLoginModal } from "@/redux/slices/modalSlice"
 import LogInModal from "../compoments/modals/LogInModal"
 import { getSubscriptionStatus } from "../payment/getSubscriptionStatus"
 import SettingsSkeleton from "../skeleton/SettingSkeleton"
+import { loadPortal } from "../payment/stripePayment"
 
 interface Movie {
   subscriptionRequired?: string
@@ -42,13 +43,17 @@ function Settings() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setIsLoggedIn(!!user)
-      setCurrentUser(user?.email ?? null)
-      setLoadingUser(false) // ✅ done loading
+      setCurrentUser(user ? user.email : null)
+      setLoadingUser(false)
     })
     return () => unsubscribe()
   }, [])
 
   const dispatch: AppDispatch = useDispatch()
+
+  async function manageSubscription() {
+    await loadPortal()
+  }
 
   const combineMovies = [...moviesList, ...topMovies]
   const movieSearchPopup = search
@@ -139,7 +144,7 @@ function Settings() {
           </div>
         </div>
 
-        {/* ✅ Show skeleton while Firebase is confirming auth */}
+
         {loadingUser ? (
           <SettingsSkeleton />
         ) : isLoggedIn ? (
@@ -151,6 +156,7 @@ function Settings() {
               <span>
                 {plan === "premium" ? "Premium" : plan === "vip" ? "VIP" : "Basic"}
               </span>
+              {(plan === 'premium' || plan === 'vip' ? <button className="w-full h-fit bg-red-700 p-3 rounded-full text-white font-bold hover:bg-red-400 transition" onClick={manageSubscription}>{loading ? "Cancel" : "Loading..."}</button> : null)}
               {!plan && (
                 <Link
                   href="/plans"
