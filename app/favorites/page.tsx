@@ -157,7 +157,7 @@ function Favorites() {
                 ))}
               </div>
             ) : (
-              <div className="bg-[#f1f6f4] p-[32px] rounded-[12px] text-center">
+              <div className="bg-[#f1f6f4] p-[32px] rounded-[12px] text-center mx-auto">
                 <h3 className="font-bold">Save your favorite movies!</h3>
                 <p>When you save a movie, it will appear here.</p>
               </div>

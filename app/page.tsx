@@ -12,13 +12,15 @@ import ForgotPassword from "./compoments/modals/ForgotPassword";
 export default function Home() {
   return (
     <div className="w-full h-full max-w-[100vw] font-onest p-0 mx-auto my-0 box-border">
-    <Navbar />
-    <Header />
-    <Features />
-    <Summary />
-    <Step />
-    <Footer />
-    <SignupModal />
+      <Navbar />
+      <Header />
+      <Features />
+      <Summary />
+      <Step />
+      <Footer />
+      <SignupModal />
+      <LogInModal />
+      <ForgotPassword />
     </div>
   );
 }

@@ -60,7 +60,7 @@ export default function SideBar({ isOpen }: { isOpen: boolean }) {
         ">Links</span>
         <Link href="/dashboard"
           className="my-[2px] mx-[12px] p-[12px] rounded-[12px] text-[#565b67]
-        text-[14px] font-medium flex items-center gap-[8px] transition duration-100
+        text-[14px] font-medium flex items-center gap-[8px] transition duration-100 hover:bg-gray-500 hover:bg-opacity-10
         ">
           <Squares2X2Icon className="w-[15px] h-[15px]" />
 
@@ -69,19 +69,19 @@ export default function SideBar({ isOpen }: { isOpen: boolean }) {
         </Link>
         <Link href="/favorites"
           className="my-[2px] mx-[12px] p-[12px] rounded-[12px] text-[#565b67]
-        text-[14px] font-medium flex items-center gap-[8px] transition duration-100
+        text-[14px] font-medium flex items-center gap-[8px] transition duration-100 hover:bg-gray-500 hover:bg-opacity-10
         ">
           <BookmarkIcon className="w-[15px] h-[15px]" />
           <span className="text-[#565b67] text-[14px] font-medium cursor-pointer">Favorites</span>
         </Link>
         <div className="disabled my-[2px] mx-[12px] p-[12px] text-[#565b67] rounded-[12px] text-[14px] font-medium
-       flex items-center gap-[8px] transition duration-100 
+       flex items-center gap-[8px] transition duration-100 hover:bg-gray-500 hover:bg-opacity-10
        ">
           <MagnifyingGlassIcon className="w-[15px] h-[15px]" />
           <span className="text-[#565b67] text-[14px] font-medium disabled">Search</span>
         </div>
         <div className="disabled my-[2px] mx-[12px] p-[12px] text-[#565b67] rounded-[12px] text-[14px] font-medium
-       flex items-center gap-[8px] transition duration-100 
+       flex items-center gap-[8px] transition duration-100 hover:bg-gray-500 hover:bg-opacity-10
        ">
           <ArrowTrendingUpIcon className="w-[15px] h-[15px]" />
           <span className="text-[#565b67] text-[14px] font-medium disabled">Trending</span>
@@ -93,18 +93,18 @@ export default function SideBar({ isOpen }: { isOpen: boolean }) {
       >
         <span
           className="text-[10px] font-medium text-[#565b67]
-        uppercase tracking-[1px] mt-0 mx-[24px] my-[8px]
+        uppercase tracking-[1px] mt-0 mx-[24px] my-[8px] hover:bg-gray-500 hover:bg-opacity-10
         ">Extras</span>
         <div
           className="disabled my-[2px] mx-[12px] p-[12px] rounded-[12px] text-[#565b67]
-        text-[14px] font-medium flex items-center gap-[8px] transition duration-100
+        text-[14px] font-medium flex items-center gap-[8px] transition duration-100 hover:bg-gray-500 hover:bg-opacity-10
         ">
           <QuestionMarkCircleIcon className="w-[15px] h-[15px]" />
           <span className="text-[#565b67] text-[14px] font-medium cursor-pointer">Help & Support</span>
         </div>
         <Link href="/settings"
           className="my-[2px] mx-[12px] p-[12px] rounded-[12px] text-[#565b67]
-        text-[14px] font-medium flex items-center gap-[8px] transition duration-100
+        text-[14px] font-medium flex items-center gap-[8px] transition duration-100 hover:bg-gray-500 hover:bg-opacity-10
         ">
           <Cog6ToothIcon className="w-[15px] h-[15px]" />
           <span className="text-[#565b67] text-[14px] font-medium cursor-pointer">Settings</span>
@@ -112,7 +112,7 @@ export default function SideBar({ isOpen }: { isOpen: boolean }) {
         {!isLoggedIn ?
 
           <div className="disabled my-[2px] mx-[12px] p-[12px] text-[#565b67] rounded-[12px] text-[14px] font-medium
-       flex items-center gap-[8px] transition duration-100 cursor-pointer
+       flex items-center gap-[8px] transition duration-100 cursor-pointer hover:bg-gray-500 hover:bg-opacity-10
        " onClick={() =>
               dispatch(openLoginModal())
 
@@ -126,7 +126,7 @@ export default function SideBar({ isOpen }: { isOpen: boolean }) {
           :
 
           <div className="disabled my-[2px] mx-[12px] p-[12px] text-[#565b67] rounded-[12px] text-[14px] font-medium
-       flex items-center gap-[8px] transition duration-100 cursor-pointer
+       flex items-center gap-[8px] transition duration-100 cursor-pointer hover:bg-gray-500 hover:bg-opacity-10
        " onClick={signOutPage}>
 
             <ArrowRightEndOnRectangleIcon className="w-[15px] h-[15px]" />

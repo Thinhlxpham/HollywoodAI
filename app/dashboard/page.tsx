@@ -10,6 +10,7 @@ import SearchMovieSkeleton from "../skeleton/SearchMovieSkeleton"
 import LogInModal from "../compoments/modals/LogInModal"
 import { getSubscriptionStatus } from "@/app/payment/getSubscriptionStatus"
 import useEmblaCarousel from 'embla-carousel-react'
+import SignupModal from "../compoments/modals/SignupModal"
 
 interface Movie {
   subscriptionRequired?: string
@@ -44,6 +45,14 @@ function Dashboard() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [plan, setPlan] = useState<string | null>(null)
+  const [skeleton, setSkeleton] = useState(() => {
+    if (typeof window === "undefined") return 5
+
+    if (window.innerWidth < 640) return 2
+    if (window.innerWidth < 1024) return 3
+    return 5
+  })
+  const [mounted, setMounted] = useState(false)
 
   function getAudioDuration(url: string): Promise<number> {
     return new Promise((resolve) => {
@@ -78,40 +87,68 @@ function Dashboard() {
 
   useEffect(() => {
     async function fetchMoviesList() {
-      const response = await fetch('https://advanced-internship-api-production.up.railway.app/selectedMovies')
+      const response = await fetch(
+        "https://advanced-internship-api-production.up.railway.app/selectedMovies"
+      )
+
       const data = await response.json()
+
       const moviesWithDuration = await Promise.all(
         data.data.map(async (movie: any) => {
           if (!movie.audioLink) return { ...movie, duration: 0 }
+
           const duration = await getAudioDuration(
             `https://advanced-internship-api-production.up.railway.app/${movie.audioLink}`
           )
+
           return { ...movie, duration }
         })
       )
+
       setMoviesList(moviesWithDuration)
-      setLoading(false)
     }
 
     async function fetchTopMovies() {
-      const response = await fetch('https://advanced-internship-api-production.up.railway.app/topMovies')
+      const response = await fetch(
+        "https://advanced-internship-api-production.up.railway.app/topMovies"
+      )
+
       const data = await response.json()
+
       const moviesWithDuration = await Promise.all(
         data.data.map(async (movie: any) => {
           if (!movie.audioLink) return { ...movie, duration: 0 }
+
           const duration = await getAudioDuration(
             `https://advanced-internship-api-production.up.railway.app/${movie.audioLink}`
           )
+
           return { ...movie, duration }
         })
       )
+
       setTopMovies(moviesWithDuration)
-      setLoading(false)
     }
 
-    fetchMoviesList()
-    fetchTopMovies()
+    async function fetchData() {
+      try {
+        setLoading(true)
+
+        await Promise.all([
+          fetchMoviesList(),
+          fetchTopMovies()
+        ])
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchData()
   }, [])
+
+
 
   useEffect(() => {
     const fetchPlan = async () => {
@@ -119,6 +156,25 @@ function Dashboard() {
       setPlan(result)
     }
     fetchPlan()
+  }, [])
+
+  useEffect(() => {
+    const updateSkeletonScreen = () => {
+      if (window.innerWidth < 500) {
+        setSkeleton(2)
+      } else if (window.innerWidth < 1024) {
+        setSkeleton(3)
+      } else {
+        setSkeleton(6)
+      }
+    }
+    updateSkeletonScreen()
+    setMounted(true)
+    window.addEventListener('resize', updateSkeletonScreen)
+    return () => {
+      window.removeEventListener("resize", updateSkeletonScreen);
+    };
+
   }, [])
 
   return (
@@ -168,7 +224,9 @@ function Dashboard() {
                     <span className="text-[14px] text-[rgba(64,70,84,.7)]">{movie.director}</span>
                   </div>
                 </Link>
-              )) : new Array(movieSearchPopup.length).fill(0).map((_, index) => <SearchMovieSkeleton key={index} />)}
+              )) : new Array(movieSearchPopup.length).fill(0).map((_, index) =>
+                <SearchMovieSkeleton key={index} />
+              )}
             </div>
           </div>
         </div>
@@ -207,7 +265,11 @@ function Dashboard() {
                       rating={movie.rating}
                     />
                   </Link>
-                )) : new Array(5).fill(0).map((_, index) => <MovieCardSkeleton key={index} />)}
+                )) : mounted
+                  ? new Array(skeleton).fill(0).map((_, index) =>
+                    <MovieCardSkeleton key={index} />
+                  )
+                  : null}
               </div>
             </div>
           </div>
@@ -236,7 +298,9 @@ function Dashboard() {
                       rating={movie.rating}
                     />
                   </Link>
-                )) : new Array(5).fill(0).map((_, index) => <MovieCardSkeleton key={index} />)}
+                )) : mounted
+                  ? new Array(skeleton).fill(0).map((_, index) => <MovieCardSkeleton key={index} />)
+                  : null}
               </div>
             </div>
           </div>
@@ -244,6 +308,7 @@ function Dashboard() {
 
       </div>
       <LogInModal />
+      <SignupModal />
     </div>
   )
 }
